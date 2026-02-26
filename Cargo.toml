@@ -1,0 +1,8 @@
+[package]
+name = "assessment3code"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+blackscholes = "0.24.0"
+stochastic-gbm = "0.1.0"
