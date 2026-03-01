@@ -24,7 +24,7 @@ const INITIAL_MARGIN_RATIO: f64 = 0.1;
 const MAINTENANCE_MARGIN_RATIO: f64 = 0.075;
 const INITIAL_MARGIN: f64 = INITIAL_MARGIN_RATIO * SIX_MONTH_FORWARD_PRICE;
 const MAINTENANCE_MARGIN: f64 = MAINTENANCE_MARGIN_RATIO * SIX_MONTH_FORWARD_PRICE;
-const NUM_SIMULATIONS: usize = 10_000; // 10k independent simulations
+const NUM_SIMULATIONS: usize = 1_000_000; // 1 million independent simulations
 const NUM_STEPS: usize = 126; // 252 trading days in 2026, this is half that
 
 fn getImpliedVol(option: CallOption) {
@@ -150,6 +150,7 @@ fn getMarginCalls(volRegime: f64) {
 }
 
 fn calcMarginCallRiskForVolRegimes() {
+    println!("\nCalculating margin call risk under volatility regimes\n");
     let volRegimes = [0.18, 0.25, 0.42];
     for regime in volRegimes {
         getMarginCalls(regime);
